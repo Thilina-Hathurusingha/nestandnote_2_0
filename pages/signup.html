@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Nest & Note</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/login.css">
+  <!-- Navbar -->
+  <link rel="stylesheet" href="common/navbar.css">
+  <!-- Footer -->
+  <link rel="stylesheet" href="common/footer.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="common/loading.css">
+</head>
+<body class="login-bg">
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+  <script>
+    fetch('common/navbar.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar-container').innerHTML = data;
+        // Optionally highlight Login as active
+        const path = window.location.pathname;
+        if (path.endsWith('signup.html')) {
+          document.querySelectorAll('#navbar-container .nav-link').forEach(link => {
+            if (link.textContent.trim() === 'Login') link.classList.add('active');
+          });
+        }
+      });
+  </script>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card login-card shadow-lg p-4">
+          <h2 class="text-center mb-4 text-success">Sign Up</h2>
+          <form id="signup-form">
+            <div class="mb-3">
+              <label for="signup-name" class="form-label">Name</label>
+              <input type="text" class="form-control bg-dark text-white" id="signup-name" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+              <label for="signup-email" class="form-label">Email address</label>
+              <input type="email" class="form-control bg-dark text-white" id="signup-email" placeholder="Enter your email">
+            </div>
+            <div class="mb-3">
+              <label for="signup-mobile" class="form-label">Mobile No</label>
+              <input type="tel" class="form-control bg-dark text-white" id="signup-mobile" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="mb-3">
+              <label for="signup-address" class="form-label">Address</label>
+              <textarea class="form-control bg-dark text-white" id="signup-address" placeholder="Enter your address" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="signup-password" class="form-label">Password</label>
+              <input type="password" class="form-control bg-dark text-white" id="signup-password" placeholder="Enter your password" required>
+            </div>
+            <div class="mb-3">
+              <label for="signup-confirm-password" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control bg-dark text-white" id="signup-confirm-password" placeholder="Confirm your password" required>
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-success">Sign Up</button>
+            </div>
+            <div class="text-center">
+              <span>Already have an account? <a href="login.html" class="text-success">Login</a></span>
+            </div>
+          </form>
+          <div id="signup-message"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+  <script>
+    fetch('common/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
+      });
+  </script>
+  <script src="common/loading.js"></script>
+  <script src="api/users.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="api/signup.js"></script>
+</body>
+</html> 

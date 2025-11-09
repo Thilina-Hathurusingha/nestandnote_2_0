@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Analysis | Admin | Nest & Note</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin_sales.css">
+  <!-- Navbar -->
+  <link rel="stylesheet" href="common/navbar.css">
+  <!-- Footer -->
+  <link rel="stylesheet" href="common/footer.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="admin-bg">
+
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+  <script>
+    // Only allow access if admin
+    if (localStorage.getItem('isAdmin') !== 'true') {
+      window.location.href = 'login.html';
+    }
+    fetch('common/navbar.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar-container').innerHTML = data;
+        // Show/hide Admin Panel link
+        if (localStorage.getItem('isAdmin') === 'true') {
+          document.getElementById('admin-panel-link').style.display = 'block';
+        } else {
+          document.getElementById('admin-panel-link').style.display = 'none';
+        }
+      });
+  </script>
+
+  <!-- Top Cards Row -->
+  <div class="container mt-4">
+    <div class="row g-3 justify-content-center">
+      <div class="col-md-4">
+        <div class="card text-center shadow">
+          <div class="card-body">
+            <h5 class="card-title">Total Sale</h5>
+            <p class="card-text display-6" id="total-sale">--</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center shadow">
+          <div class="card-body">
+            <h5 class="card-title">Total Cost</h5>
+            <p class="card-text display-6" id="total-cost">--</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center shadow">
+          <div class="card-body">
+            <h5 class="card-title">Net Profit</h5>
+            <p class="card-text display-6" id="net-profit">--</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Filters Row -->
+    <div class="row mt-4 g-3 justify-content-center align-items-end">
+      <div class="col-md-3">
+        <label for="filter-start-date" class="form-label">Start Date</label>
+        <input type="date" class="form-control" id="filter-start-date">
+      </div>
+      <div class="col-md-3">
+        <label for="filter-end-date" class="form-label">End Date</label>
+        <input type="date" class="form-control" id="filter-end-date">
+      </div>
+      <div class="col-md-2">
+        <label for="filter-shop-type" class="form-label">Shop Type</label>
+        <select class="form-select" id="filter-shop-type">
+          <option value="all">All</option>
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="filter-product-type" class="form-label">Product Type</label>
+        <select class="form-select" id="filter-product-type">
+          <option value="all">All</option>
+          <option value="stationery">Stationery</option>
+          <option value="diaper">Diaper</option>
+          <option value="ours">Ours</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" id="filter-apply-btn">Apply Filters</button>
+      </div>
+    </div>
+
+    <!-- Bar Graph Row -->
+    <div class="row mt-5 justify-content-center">
+      <div class="col-12">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title">Sales & Profit Per Day</h5>
+            <canvas id="sales-bar-chart" height="100"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+  <script>
+    fetch('common/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
+      });
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="api/admin_sales.js"></script>
+</body>
+</html> 

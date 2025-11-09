@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings | Nest & Note</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/profile.css">
+  <!-- Navbar -->
+  <link rel="stylesheet" href="common/navbar.css">
+  <!-- Footer -->
+  <link rel="stylesheet" href="common/footer.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="profile-bg">
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+  <script>
+    fetch('common/navbar.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar-container').innerHTML = data;
+        // Show profile dropdown if logged in
+        if (localStorage.getItem('isLoggedIn')) {
+          document.getElementById('profile-dropdown').style.display = 'block';
+          document.getElementById('login-link').style.display = 'none';
+        }
+        // Highlight Settings in dropdown
+        const path = window.location.pathname;
+        if (path.endsWith('settings.html')) {
+          document.querySelectorAll('#navbar-container .dropdown-item').forEach(link => {
+            if (link.textContent.trim() === 'Settings') link.classList.add('active');
+          });
+        }
+      });
+  </script>
+
+  <main class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card profile-card shadow-lg p-4">
+          <h2 class="mb-4 text-success text-center">Account Settings</h2>
+          <form id="settings-form">
+            <div class="mb-3">
+              <label for="profileName" class="form-label">Profile Name</label>
+              <input type="text" class="form-control bg-dark text-white" id="profileName" placeholder="Enter your name">
+            </div>
+            <div class="mb-3">
+              <label for="profileName" class="form-label">Mobile No</label>
+              <input type="text" class="form-control bg-dark text-white" id="MobileNo" placeholder="Enter your name">
+            </div>
+            <div class="mb-3">
+              <label for="profileAddress" class="form-label">Delivery Address</label>
+              <textarea class="form-control bg-dark text-white" id="profileAddress" placeholder="Enter your address" rows="3"></textarea>
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-success">Save Changes</button>
+            </div>
+            <div id="settings-message" class="text-center"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+  <script>
+    fetch('common/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
+      });
+    // Fill form with current values
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('profileName').value = localStorage.getItem('profileName') || 'Error';
+      document.getElementById('profileAddress').value = localStorage.getItem('profileAddress') || 'Error';
+      document.getElementById('settings-form').onsubmit = function(e) {
+        e.preventDefault();
+        localStorage.setItem('profileName', document.getElementById('profileName').value);
+        localStorage.setItem('profileAddress', document.getElementById('profileAddress').value);
+        document.getElementById('settings-message').textContent = 'Profile updated successfully!';
+        document.getElementById('settings-message').className = 'text-success';
+      };
+    });
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

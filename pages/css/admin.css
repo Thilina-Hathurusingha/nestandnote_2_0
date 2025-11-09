@@ -1,0 +1,32 @@
+html, body {
+  height: 100%;
+}
+
+.admin-bg {
+  background: #e6fff3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1 0 auto;
+}
+
+.admin-card {
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  margin-bottom: 32px;
+  transition: box-shadow 0.2s;
+}
+
+.admin-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 767px) {
+  .admin-card {
+    padding: 1.5rem 0.5rem;
+  }
+} 

@@ -1,0 +1,63 @@
+.stationery-hero {
+  background: #e6fff3;
+  border-radius: 12px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.stationery-offer {
+  background: #aaf4c7;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+#searchInput {
+  min-width: 220px;
+}
+
+#categorySelect, #sortSelect {
+  min-width: 150px;
+}
+
+/* Category dropdown improvements */
+#categorySelect {
+  border-color: #dee2e6;
+  transition: border-color 0.2s ease-in-out;
+}
+
+#categorySelect:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+#categorySelect option {
+  padding: 8px;
+}
+
+/* Pagination Styles */
+.pagination .page-link {
+  color: #198754;
+  border-color: #dee2e6;
+}
+
+.pagination .page-link:hover {
+  color: #fff;
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  pointer-events: none;
+  background-color: #fff;
+  border-color: #dee2e6;
+}
+
+
+/* Stationery-specific styles only */ 

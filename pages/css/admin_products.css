@@ -1,0 +1,63 @@
+.admin-bg {
+  background: #e6fff3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1 0 auto;
+}
+
+.admin-products-table {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.admin-products-table th, .admin-products-table td {
+  vertical-align: middle;
+}
+
+.admin-products-table th {
+  color: #888;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: #f8f9fa;
+}
+
+.admin-products-table tr:not(:last-child) td {
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.btn-success, .btn-outline-success {
+  min-width: 80px;
+}
+
+.btn-danger {
+  min-width: 80px;
+}
+
+.quick-access-btn {
+  background-color: #198754;
+  color: #fff;
+  border-color: #198754;
+}
+.quick-access-btn:hover, .quick-access-btn:focus {
+  background-color: #157347;
+  color: #fff;
+  border-color: #146c43;
+}
+
+@media (max-width: 767px) {
+  .admin-products-table th, .admin-products-table td {
+    font-size: 0.95rem;
+    padding: 0.5rem;
+  }
+  .admin-products-table img {
+    width: 40px;
+    height: 40px;
+  }
+} 

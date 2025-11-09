@@ -1,0 +1,26 @@
+/* Admin Sales Analysis Page Styles */
+
+#sales-summary-cards .card {
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(25,135,84,0.06);
+  transition: box-shadow 0.2s;
+}
+#sales-summary-cards .card:hover {
+  box-shadow: 0 4px 16px rgba(25,135,84,0.12);
+}
+#sales-summary-cards .fs-2 {
+  font-size: 2.2rem !important;
+}
+
+.card-header.bg-success {
+  background: #198754 !important;
+}
+
+#top-products-list .list-group-item {
+  font-size: 1.05rem;
+}
+
+canvas {
+  background: #fff;
+  border-radius: 0.5rem;
+} 

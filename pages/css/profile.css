@@ -1,0 +1,21 @@
+.profile-bg {
+  background: #e6fff3;
+  min-height: 100vh;
+}
+
+.profile-card {
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  margin-bottom: 32px;
+}
+
+.btn-danger {
+  min-width: 100px;
+}
+
+@media (max-width: 767px) {
+  .profile-card {
+    padding: 1.5rem 0.5rem;
+  }
+} 

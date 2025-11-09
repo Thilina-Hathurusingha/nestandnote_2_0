@@ -1,0 +1,29 @@
+html, body {
+  height: 100%;
+}
+
+body.login-bg {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1 0 auto;
+}
+
+.login-bg {
+  background: #e6fff3;
+}
+
+.login-card {
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 767px) {
+  .login-card {
+    padding: 1.5rem 0.5rem;
+  }
+} 
